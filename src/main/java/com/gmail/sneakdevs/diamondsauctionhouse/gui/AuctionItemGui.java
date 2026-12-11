@@ -11,13 +11,13 @@ import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import eu.pb4.sgui.api.elements.GuiElementBuilderCreator;
 import eu.pb4.sgui.api.elements.SimpleGuiElement;
 import eu.pb4.sgui.api.gui.SimpleGui;
+import net.fabricmc.fabric.api.permission.v1.PermissionNode;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permission;
 import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -124,7 +124,7 @@ public class AuctionItemGui extends SimpleGui {
     }
 
     private DisplayElement trash() {
-        if (player.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.byId(4))) || player.getStringUUID().equals(item.getUuid())) {
+        if (player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "admin/trash").key(), PermissionLevel.byId(DiamondEconomyConfig.getInstance().opCommandsPermissionLevel)) || player.getStringUUID().equals(item.getUuid())) {
             return DisplayElement.of(
                     new GuiElementBuilder(Items.HOPPER)
                             .setName(Component.literal("Remove from Auction").withStyle(ChatFormatting.RED))

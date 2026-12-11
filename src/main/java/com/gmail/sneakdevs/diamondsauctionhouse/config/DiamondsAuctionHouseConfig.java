@@ -5,7 +5,7 @@ import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.cloth.clothconfig.shadowed.blue.endless.jankson.Comment;
-import net.minecraft.resources.Identifier;
+import net.fabricmc.fabric.api.permission.v1.PermissionNode;
 import net.minecraft.server.level.ServerPlayer;
 import net.fabricmc.fabric.api.permission.v1.PermissionContext;
 
@@ -30,26 +30,26 @@ public class DiamondsAuctionHouseConfig implements ConfigData {
 
     public static int getPlayerMaxItems(ServerPlayer player) {
         PermissionContext context = player.getPermissionContext();
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":infiniteitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/infinite")))) {
             return -1;
         }
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":noitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/none")))) {
             return 0;
         }
         int items = getInstance().maxPlayerItems;
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":quintupleitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/quintuple")))) {
             return items * 5;
         }
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":quadrupleitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/quadruple")))) {
             return items * 4;
         }
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":tripleitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/triple")))) {
             return items * 3;
         }
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":doubleitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/double")))) {
             return items * 2;
         }
-        if (context.checkPermission(Identifier.parse(DiamondsAuctionHouse.MODID + ":halfitems")).get()) {
+        if (Boolean.TRUE.equals(player.checkPermission(PermissionNode.of(DiamondsAuctionHouse.MODID, "item/half")))) {
             return items / 2;
         }
         return items;

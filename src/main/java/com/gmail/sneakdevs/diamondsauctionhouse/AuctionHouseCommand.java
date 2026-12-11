@@ -7,13 +7,13 @@ import com.gmail.sneakdevs.diamondsauctionhouse.gui.AuctionHouseGui;
 import com.gmail.sneakdevs.diamondsauctionhouse.sql.AuctionHouseDatabaseManager;
 import com.google.gson.JsonElement;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.JsonOps;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -27,37 +27,33 @@ public class AuctionHouseCommand {
                 dispatcher.register(Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionHouseCommandName).executes(AuctionHouseCommand::auctionhouseCommand));
             }
             if (DiamondsAuctionHouseConfig.getInstance().auctionCommandName != null) {
-                dispatcher.register(
-                        Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionCommandName)
-                                .then(
-                                        Commands.argument("price", IntegerArgumentType.integer(0)).executes(e -> {
-                                            int price = IntegerArgumentType.getInteger(e, "price");
-                                            return auctionCommand(e, price);
-                                        })
-                                )
+                dispatcher.register(Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionCommandName)
+                        .then(Commands.argument("price",
+                                IntegerArgument.integer(0)).executes(e -> {
+                                    int price = IntegerArgument.getInteger(e, "price");
+                                    return auctionCommand(e, price);
+                                })
+                        )
                 );
             }
         } else {
             if (DiamondsAuctionHouseConfig.getInstance().auctionHouseCommandName != null) {
-                dispatcher.register(
-                        Commands.literal(DiamondEconomyConfig.getInstance().commandName)
-                                .then(
-                                        Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionHouseCommandName).executes(AuctionHouseCommand::auctionhouseCommand)
-                                )
+                dispatcher.register(Commands.literal(DiamondEconomyConfig.getInstance().commandName)
+                        .then(
+                                Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionHouseCommandName).executes(AuctionHouseCommand::auctionhouseCommand)
+                        )
                 );
             }
             if (DiamondsAuctionHouseConfig.getInstance().auctionCommandName != null) {
-                dispatcher.register(
-                        Commands.literal(DiamondEconomyConfig.getInstance().commandName)
+                dispatcher.register(Commands.literal(DiamondEconomyConfig.getInstance().commandName)
+                        .then(Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionCommandName)
                                 .then(
-                                        Commands.literal(DiamondsAuctionHouseConfig.getInstance().auctionCommandName)
-                                                .then(
-                                                        Commands.argument("price", IntegerArgumentType.integer(0)).executes(e -> {
-                                                            int price = IntegerArgumentType.getInteger(e, "price");
-                                                            return auctionCommand(e, price);
-                                                        })
-                                                )
+                                        Commands.argument("price", IntegerArgument.integer(0)).executes(e -> {
+                                            int price = IntegerArgument.getInteger(e, "price");
+                                            return auctionCommand(e, price);
+                                        })
                                 )
+                        )
                 );
             }
         }

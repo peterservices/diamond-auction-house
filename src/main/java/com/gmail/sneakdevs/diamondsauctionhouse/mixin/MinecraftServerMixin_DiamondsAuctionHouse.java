@@ -12,7 +12,7 @@ import java.util.function.BooleanSupplier;
 @Mixin(MinecraftServer.class)
 public abstract class MinecraftServerMixin_DiamondsAuctionHouse {
     @Inject(method = "tickServer", at = @At("TAIL"))
-    private void DiamondAuctionHouse_tickServerMixin(BooleanSupplier shouldKeepTicking, CallbackInfo ci) {
+    private void DiamondAuctionHouse_tickServerMixin(BooleanSupplier haveTime, CallbackInfo ci) {
         DiamondsAuctionHouse.ah.tick();
     }
 }

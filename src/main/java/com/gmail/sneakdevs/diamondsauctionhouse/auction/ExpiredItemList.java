@@ -3,7 +3,7 @@ package com.gmail.sneakdevs.diamondsauctionhouse.auction;
 import java.util.ArrayList;
 
 public class ExpiredItemList {
-    private ArrayList<AuctionItem> items;
+    private final ArrayList<AuctionItem> items;
 
     public ExpiredItemList(ArrayList<AuctionItem> items){
         this.items = items;

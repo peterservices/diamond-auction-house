@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class AuctionHouse {
     private int tick = 0;
-    private ArrayList<AuctionItem> items;
+    private final ArrayList<AuctionItem> items;
 
     public AuctionHouse(ArrayList<AuctionItem> items){
         this.items = items;
